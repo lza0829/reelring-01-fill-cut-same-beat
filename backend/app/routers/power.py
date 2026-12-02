@@ -10,6 +10,10 @@ router = APIRouter(tags=["掉电"])
 
 class CutIn(BaseModel):
     camera_id: int
+    # 「帧」或「索引」：这一拍只听一个来源。留空时，叠在最后一帧上的掉电默认听帧。
+    source: str | None = None
+    # true 表示掉电与最后一帧送出的同一拍打在这台上。
+    last_frame_same_tick: bool = False
 
 
 @router.get("/掉电")
@@ -26,4 +30,9 @@ def list_cuts():
 @router.post("/掉电")
 def cut(body: CutIn):
     with db() as conn:
-        return power_cut(conn, body.camera_id)
+        return power_cut(
+            conn,
+            body.camera_id,
+            source=body.source,
+            last_frame_same_tick=body.last_frame_same_tick,
+        )

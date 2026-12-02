@@ -173,6 +173,15 @@ th { color: var(--muted); font-weight: 700; }
   border-radius: 4px;
   padding: 0.15rem 0.2rem;
 }
+/* 圆盘该槽的颜色跟着文件状态走，掉电听索引时不会画成已封口。 */
+.slot-chip.slot-已封口 { background: var(--lime); border-color: var(--lime); }
+.slot-chip.slot-写入中 { background: var(--magenta); border-color: var(--magenta); color: #fff; }
+.slot-chip.slot-空洞 { background: #1c1916; border-color: #1c1916; color: var(--lime); }
+.receipt-side { font-weight: 800; }
+.receipt-result { color: var(--muted); }
+.after-tick { margin-top: 0.9rem; }
+.after-tick h3 { font-size: 0.95rem; margin: 0 0 0.45rem; }
+.tick-row { display: flex; flex-wrap: wrap; gap: 0.35rem; margin-bottom: 0.4rem; }
 .tag {
   display: inline-block;
   padding: 0.05rem 0.35rem;

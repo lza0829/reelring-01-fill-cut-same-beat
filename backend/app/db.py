@@ -63,6 +63,7 @@ def init_schema(conn: sqlite3.Connection) -> None:
           camera_id INTEGER NOT NULL,
           segment_id INTEGER,
           result TEXT NOT NULL,
+          source TEXT,
           at TEXT NOT NULL
         );
         CREATE TABLE IF NOT EXISTS ring_rules (
@@ -72,3 +73,7 @@ def init_schema(conn: sqlite3.Connection) -> None:
         );
         """
     )
+    # 老库补列：power_cuts.source 记录这一拍听的是哪一侧。
+    cols = {r["name"] for r in conn.execute("PRAGMA table_info(power_cuts)").fetchall()}
+    if "source" not in cols:
+        conn.execute("ALTER TABLE power_cuts ADD COLUMN source TEXT")

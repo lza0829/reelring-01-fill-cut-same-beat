@@ -41,7 +41,7 @@ export default function RingFace() {
               const x = 130 + Math.cos(ang) * 108;
               const y = 130 + Math.sin(ang) * 108;
               return (
-                <div key={s.slot_no} className="slot-chip" style={{ left: x, top: y }}>
+                <div key={s.slot_no} className={`slot-chip slot-${s.state}`} style={{ left: x, top: y }}>
                   {s.slot_no} {s.state}
                 </div>
               );
